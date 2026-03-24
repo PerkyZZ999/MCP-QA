@@ -1,0 +1,23 @@
+{
+	"skill_name": "qaflow-agent",
+	"evals": [
+		{
+			"id": 1,
+			"prompt": "I need to ask the user for a multi-step project intake inside VS Code with dropdowns, checkboxes, and a notes field, then fetch the exact submitted answers after they finish the form.",
+			"expected_output": "Choose request_user_input_app, send a valid qaflow.flow.v1 start payload, preserve the returned sessionId, and later use get_completed_result instead of trying to force native elicitation.",
+			"files": []
+		},
+		{
+			"id": 2,
+			"prompt": "Ask the user a short structured follow-up without opening a custom app: runtime choice, preferred region, and whether CI should be enabled.",
+			"expected_output": "Choose request_user_input_elicitation with a valid qaflow.flow.v1 start payload and avoid app-session retrieval because the task is suited to native elicitation.",
+			"files": []
+		},
+		{
+			"id": 3,
+			"prompt": "The user already completed a QAFlow form a moment ago and I have the sessionId. I need to read back the locked-in answers exactly as submitted.",
+			"expected_output": "Choose get_completed_result with schemaVersion qaflow.flow.v1 and the known sessionId, then report the returned answers without renaming the raw values.",
+			"files": []
+		}
+	]
+}
