@@ -1,0 +1,234 @@
+:root {
+	color-scheme: light dark;
+	--color-background-primary: light-dark(#fff8ef, #161412);
+	--color-background-secondary: light-dark(
+		rgba(255, 255, 255, 0.82),
+		rgba(28, 24, 20, 0.84)
+	);
+	--color-background-tertiary: light-dark(
+		rgba(217, 95, 2, 0.12),
+		rgba(255, 176, 116, 0.12)
+	);
+	--color-text-primary: light-dark(#101010, #f7efe6);
+	--color-text-secondary: light-dark(
+		rgba(16, 16, 16, 0.68),
+		rgba(247, 239, 230, 0.74)
+	);
+	--color-border-primary: light-dark(
+		rgba(16, 16, 16, 0.12),
+		rgba(247, 239, 230, 0.14)
+	);
+	--color-border-secondary: light-dark(
+		rgba(16, 16, 16, 0.08),
+		rgba(247, 239, 230, 0.08)
+	);
+	--color-danger: light-dark(#b00020, #ff8ea1);
+	--color-accent: light-dark(#d95f02, #ffb074);
+	--font-sans: "IBM Plex Sans", "Segoe UI", sans-serif;
+	--border-radius-lg: 24px;
+	--border-radius-md: 14px;
+	--border-radius-full: 999px;
+	--shadow-lg: 0 20px 60px rgba(16, 16, 16, 0.12);
+	--safe-area-inset-top: 0px;
+	--safe-area-inset-right: 0px;
+	--safe-area-inset-bottom: 0px;
+	--safe-area-inset-left: 0px;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	font-family: var(--font-sans);
+	background:
+		radial-gradient(
+			circle at top left,
+			color-mix(in srgb, var(--color-accent) 18%, transparent),
+			transparent 32%
+		),
+		linear-gradient(
+			180deg,
+			color-mix(in srgb, var(--color-background-primary) 88%, white 12%) 0%,
+			var(--color-background-primary) 100%
+		);
+	color: var(--color-text-primary);
+}
+
+.app-shell {
+	min-height: 100vh;
+	display: grid;
+	place-items: center;
+	padding: calc(24px + var(--safe-area-inset-top))
+		calc(24px + var(--safe-area-inset-right))
+		calc(24px + var(--safe-area-inset-bottom))
+		calc(24px + var(--safe-area-inset-left));
+}
+
+.panel {
+	width: min(100%, 720px);
+	border: 1px solid var(--color-border-primary);
+	background: var(--color-background-secondary);
+	backdrop-filter: blur(18px);
+	border-radius: var(--border-radius-lg);
+	padding: 28px;
+	box-shadow: var(--shadow-lg);
+}
+
+.eyebrow {
+	margin: 0 0 12px;
+	text-transform: uppercase;
+	letter-spacing: 0.18em;
+	font-size: 0.75rem;
+	color: var(--color-accent);
+}
+
+h1 {
+	margin: 0 0 12px;
+	font-size: clamp(2rem, 4vw, 3.2rem);
+	line-height: 0.95;
+}
+
+.body-copy {
+	margin: 0;
+	font-size: 1rem;
+	line-height: 1.6;
+	max-width: 48ch;
+}
+
+.muted {
+	margin-top: 8px;
+	color: var(--color-text-secondary);
+}
+
+.form-grid {
+	display: grid;
+	gap: 18px;
+	margin-top: 24px;
+}
+
+.field {
+	display: grid;
+	gap: 8px;
+}
+
+.field-label {
+	font-weight: 600;
+}
+
+.field-recommendation {
+	display: inline-flex;
+	align-items: center;
+	width: fit-content;
+	padding: 4px 10px;
+	border-radius: var(--border-radius-full);
+	background: color-mix(in srgb, var(--color-accent) 14%, transparent);
+	color: var(--color-accent);
+	font-size: 0.85rem;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+}
+
+.field-help {
+	color: var(--color-text-secondary);
+	font-size: 0.95rem;
+}
+
+.control,
+.control-textarea,
+.primary-button,
+.secondary-button {
+	font: inherit;
+}
+
+.control,
+.control-textarea {
+	width: 100%;
+	border: 1px solid var(--color-border-primary);
+	border-radius: var(--border-radius-md);
+	padding: 12px 14px;
+	background: color-mix(
+		in srgb,
+		var(--color-background-primary) 80%,
+		transparent
+	);
+	color: var(--color-text-primary);
+}
+
+.control-textarea {
+	min-height: 140px;
+	resize: vertical;
+}
+
+.control-checkbox {
+	width: 20px;
+	height: 20px;
+}
+
+.multiselect-list {
+	display: grid;
+	gap: 10px;
+}
+
+.multiselect-option {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.field-error,
+.form-error {
+	color: var(--color-danger);
+	font-size: 0.95rem;
+}
+
+.actions {
+	display: flex;
+	gap: 12px;
+	justify-content: flex-end;
+	margin-top: 24px;
+}
+
+.secondary-button,
+.primary-button {
+	border-radius: var(--border-radius-full);
+	padding: 12px 18px;
+	cursor: pointer;
+}
+
+.secondary-button {
+	border: 1px solid var(--color-border-primary);
+	background: color-mix(
+		in srgb,
+		var(--color-background-primary) 72%,
+		transparent
+	);
+	color: var(--color-text-primary);
+}
+
+.primary-button {
+	border: none;
+	background: var(--color-accent);
+	color: white;
+}
+
+.secondary-button:disabled,
+.primary-button:disabled {
+	opacity: 0.6;
+	cursor: default;
+}
+
+.result-block {
+	margin-top: 16px;
+	padding: 16px;
+	border-radius: var(--border-radius-md);
+	background: var(--color-background-tertiary);
+	overflow: auto;
+}
+
+[data-display-mode="fullscreen"] .panel {
+	width: min(100%, 980px);
+	min-height: calc(100vh - 48px);
+}

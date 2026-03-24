@@ -1,0 +1,9 @@
+{
+	"servers": {
+		"qaflow-mcp": {
+			"type": "stdio",
+			"command": "/home/charles/.bun/bin/bun",
+			"args": ["run", "src/cli/qaflow-mcp.ts"]
+		}
+	}
+}

@@ -1,0 +1,68 @@
+{
+	"name": "qaflow-mcp",
+	"version": "0.1.0",
+	"description": "MCP server for collecting structured user input through dedicated MCP App and elicitation tools",
+	"license": "MIT",
+	"author": "Charles W (https://github.com/PerkyZZ)",
+	"contributors": [
+		"GitHub Copilot"
+	],
+	"keywords": [
+		"bun",
+		"elicitation",
+		"form",
+		"mcp",
+		"mcp-apps",
+		"model-context-protocol",
+		"react",
+		"zod"
+	],
+	"type": "module",
+	"bin": {
+		"qaflow-mcp": "./src/cli/qaflow-mcp.ts"
+	},
+	"files": [
+		"dist",
+		"scripts",
+		"src",
+		"LICENSE",
+		"README.md"
+	],
+	"publishConfig": {
+		"access": "public"
+	},
+	"engines": {
+		"bun": ">=1.1.0"
+	},
+	"scripts": {
+		"dev": "bun run --hot src/server/index.ts",
+		"build:ui": "bun run scripts/build-app.ts",
+		"format": "bunx @biomejs/biome format --write .",
+		"lint": "bunx @biomejs/biome lint .",
+		"biome:check": "bunx @biomejs/biome check .",
+		"check": "bunx tsc --noEmit",
+		"build": "bun run build:ui && bun run check",
+		"release:check": "bun run biome:check && bun run build && bun test",
+		"start": "bun run src/server/index.ts",
+		"start:stdio": "bun run src/server/index.ts --stdio",
+		"cli": "bun run src/cli/qaflow-mcp.ts",
+		"link:global": "bun link",
+		"prepublishOnly": "bun run release:check",
+		"test": "bun test"
+	},
+	"dependencies": {
+		"@modelcontextprotocol/ext-apps": "latest",
+		"@modelcontextprotocol/sdk": "latest",
+		"react": "latest",
+		"react-dom": "latest",
+		"zod": "latest"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.4.8",
+		"@types/node": "latest",
+		"@types/react": "latest",
+		"@types/react-dom": "latest",
+		"bun-types": "latest",
+		"typescript": "latest"
+	}
+}
